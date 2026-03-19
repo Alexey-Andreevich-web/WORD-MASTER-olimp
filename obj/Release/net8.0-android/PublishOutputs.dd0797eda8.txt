@@ -1,0 +1,4 @@
+C:\Users\lesha\Desktop\Eng\MauiApp2\MauiApp1\bin\Release\net8.0-android\publish\com.companyname.mauiapp1-Signed.aab
+C:\Users\lesha\Desktop\Eng\MauiApp2\MauiApp1\bin\Release\net8.0-android\publish\com.companyname.mauiapp1.aab
+C:\Users\lesha\Desktop\Eng\MauiApp2\MauiApp1\bin\Release\net8.0-android\publish\com.companyname.mauiapp1-Signed.apk
+C:\Users\lesha\Desktop\Eng\MauiApp2\MauiApp1\bin\Release\net8.0-android\publish\_Microsoft.Android.Resource.Designer.dll

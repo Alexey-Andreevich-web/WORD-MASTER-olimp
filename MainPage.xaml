@@ -1,0 +1,179 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.MainPage"
+             Title="WORD MASTER"
+             BackgroundColor="#1a1a2e">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25"
+            VerticalOptions="Center">
+
+            <!-- Заголовок с анимацией -->
+            <Border Stroke="#e94560"
+                    StrokeThickness="4"
+                    Padding="20"
+                    BackgroundColor="#16213e"
+                    StrokeShape="RoundRectangle 20"
+                    Margin="0,20,0,30">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="🎮 WORD MASTER 🎮"
+                           TextColor="#e94560"
+                           FontSize="36"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                    <Label Text="LANGUAGE ARENA"
+                           TextColor="#4CAF50"
+                           FontSize="18"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            
+
+            <!-- Кнопки режимов -->
+
+            <!-- Режим слов -->
+            <Border Stroke="#4CAF50"
+                    StrokeThickness="3"
+                    Padding="0"
+                    BackgroundColor="#16213e"
+                    StrokeShape="RoundRectangle 15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            BackgroundColor="#4CAF50"
+                            Padding="15"
+                            StrokeShape="RoundRectangle 15 0 0 15">
+                        <Label Text="🔤"
+                               FontSize="24"/>
+                    </Border>
+
+                    <Button Grid.Column="1"
+                            Text="ПОВТОРЕНИЕ СЛОВ"
+                            BackgroundColor="Transparent"
+                            TextColor="White"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            CornerRadius="0"
+                            Clicked="RepetitionieWord"/>
+                </Grid>
+            </Border>
+
+            <!-- Добавить слово -->
+            <Border Stroke="#2196F3"
+                    StrokeThickness="2"
+                    Padding="0"
+                    BackgroundColor="#16213e"
+                    StrokeShape="RoundRectangle 15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            BackgroundColor="#2196F3"
+                            Padding="15"
+                            StrokeShape="RoundRectangle 15 0 0 15">
+                        <Label Text="➕"
+                               FontSize="24"/>
+                    </Border>
+
+                    <Button Grid.Column="1"
+                            Text="ДОБАВИТЬ СЛОВО"
+                            BackgroundColor="Transparent"
+                            TextColor="White"
+                            FontSize="16"
+                            CornerRadius="0"
+                            Clicked="AddWord"/>
+                </Grid>
+            </Border>
+
+            <!-- Разделитель -->
+            <BoxView HeightRequest="2"
+                     Color="#e94560"
+                     Margin="0,10"
+                     Opacity="0.3"/>
+
+            <!-- Режим фраз -->
+            <Border Stroke="#FF5722"
+                    StrokeThickness="3"
+                    Padding="0"
+                    BackgroundColor="#16213e"
+                    StrokeShape="RoundRectangle 15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            BackgroundColor="#FF5722"
+                            Padding="15"
+                            StrokeShape="RoundRectangle 15 0 0 15">
+                        <Label Text="💬"
+                               FontSize="24"/>
+                    </Border>
+
+                    <Button Grid.Column="1"
+                            Text="ПОВТОРЕНИЕ ФРАЗ"
+                            BackgroundColor="Transparent"
+                            TextColor="White"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            CornerRadius="0"
+                            Clicked="RepetitionPhrase"/>
+                </Grid>
+            </Border>
+
+            <!-- Добавить фразу -->
+            <Border Stroke="#FF9800"
+                    StrokeThickness="2"
+                    Padding="0"
+                    BackgroundColor="#16213e"
+                    StrokeShape="RoundRectangle 15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            BackgroundColor="#FF9800"
+                            Padding="15"
+                            StrokeShape="RoundRectangle 15 0 0 15">
+                        <Label Text="📝"
+                               FontSize="24"/>
+                    </Border>
+
+                    <Button Grid.Column="1"
+                            Text="ДОБАВИТЬ ФРАЗУ"
+                            BackgroundColor="Transparent"
+                            TextColor="White"
+                            FontSize="16"
+                            CornerRadius="0"
+                            Clicked="AddPhrase"/>
+                </Grid>
+            </Border>
+
+            <!-- Нижняя панель -->
+            
+
+            <!-- Кнопка выхода -->
+            <Button Text="🚪 ВЫЙТИ"
+                    BackgroundColor="#FF1744"
+                    TextColor="White"
+                    FontSize="14"
+                    CornerRadius="10"
+                    Margin="0,20"
+                    Clicked="OnExitClicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

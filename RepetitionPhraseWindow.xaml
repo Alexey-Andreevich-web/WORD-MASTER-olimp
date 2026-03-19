@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.RepetitionPhraseWindow"
+             Title="PHRASE MASTER ARENA"
+             BackgroundColor="#1a1a2e">
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto,Auto">
+
+        <!-- Верхняя панель с геймификацией -->
+        <Grid Grid.Row="0" Padding="10" BackgroundColor="#16213e">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Уровень и XP -->
+            <Border Grid.Column="0" 
+                    Stroke="#e94560"
+                    StrokeThickness="2"
+                    Padding="10"
+                    Background="#0f3460"
+                    StrokeShape="RoundRectangle 10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Label x:Name="LevelLabel" 
+                           Text="УРОВЕНЬ 1" 
+                           TextColor="#e94560" 
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                    <ProgressBar x:Name="XpBar" 
+                                 Grid.Row="1"
+                                 Progress="0.5" 
+                                 WidthRequest="100"
+                                 HeightRequest="10"
+                                 ProgressColor="#4CAF50"/>
+                </Grid>
+            </Border>
+
+            <!-- Счет -->
+            <Border Grid.Column="2" 
+                    Stroke="#FFD700"
+                    StrokeThickness="2"
+                    Padding="10"
+                    Background="#0f3460"
+                    StrokeShape="RoundRectangle 10">
+                <Label x:Name="ScoreLabel" 
+                       Text="⭐ 0" 
+                       TextColor="#FFD700" 
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+            </Border>
+
+            <!-- Комбо -->
+            <Border Grid.Column="3" 
+                    Stroke="#FF5722"
+                    StrokeThickness="2"
+                    Padding="10"
+                    Background="#0f3460"
+                    StrokeShape="RoundRectangle 10"
+                    Margin="5,0,0,0">
+                <Label x:Name="ComboLabel" 
+                       Text="🔥 x1" 
+                       TextColor="#FF5722" 
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+            </Border>
+
+            <!-- Жизни -->
+            <Border Grid.Column="4" 
+                    Stroke="#FF1744"
+                    StrokeThickness="2"
+                    Padding="10"
+                    Background="#0f3460"
+                    StrokeShape="RoundRectangle 10"
+                    Margin="5,0,0,0">
+                <Label x:Name="LivesLabel" 
+                       Text="❤️ 5" 
+                       TextColor="#FF1744" 
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+            </Border>
+        </Grid>
+
+        <!-- Основная игровая область -->
+        <ScrollView Grid.Row="1">
+            <Grid Padding="20"
+                  VerticalOptions="Center"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+
+                <!-- Аватар противника -->
+                <Border Grid.Row="0"
+                        Stroke="#e94560"
+                        StrokeThickness="3"
+                        Padding="15"
+                        Background="#16213e"
+                        StrokeShape="RoundRectangle 15"
+                        HorizontalOptions="Center">
+                    <Label x:Name="OpponentLabel" 
+                           Text="⚔️ ФРАЗОВЫЙ БОСС ⚔️" 
+                           TextColor="#e94560"
+                           FontSize="20"
+                           FontAttributes="Bold"/>
+                </Border>
+
+                <!-- Карточка задания -->
+                <Border Grid.Row="1"
+                        Stroke="#4CAF50"
+                        StrokeThickness="3"
+                        Padding="25"
+                        Background="#16213e"
+                        StrokeShape="RoundRectangle 20"
+                        Margin="0,20">
+                    <Grid RowDefinitions="Auto,Auto">
+                        <Label x:Name="PhraseLabel" 
+                               FontSize="36" 
+                               TextColor="#4CAF50"
+                               HorizontalOptions="Center"
+                               FontAttributes="Bold"
+                               LineBreakMode="WordWrap"/>
+
+                        <Label x:Name="InstructionLabel" 
+                               Grid.Row="1"
+                               Text="❓ Что пропущено? ❓" 
+                               FontSize="18"
+                               TextColor="#888"
+                               HorizontalOptions="Center"
+                               Margin="0,10"/>
+                    </Grid>
+                </Border>
+
+                <!-- Подсказка что вводить -->
+                <Label x:Name="HintLabel" 
+                       Grid.Row="2"
+                       FontSize="24"
+                       TextColor="#e94560"
+                       HorizontalOptions="Center"
+                       FontAttributes="Bold"
+                       Margin="0,10"/>
+
+                <!-- Поле ввода -->
+                <Border Grid.Row="3"
+                        Stroke="#e94560"
+                        StrokeThickness="2"
+                        Padding="5"
+                        Background="#0f3460"
+                        StrokeShape="RoundRectangle 15"
+                        Margin="0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label Grid.Column="0"
+                               Text="📝"
+                               FontSize="24"
+                               VerticalOptions="Center"
+                               Margin="10,0"/>
+
+                        <Entry x:Name="AnswerEntry"
+                               Grid.Column="1"
+                               Placeholder="Напиши ответ..."
+                               PlaceholderColor="#666"
+                               FontSize="20"
+                               TextColor="White"
+                               BackgroundColor="Transparent"
+                               ReturnType="Done"
+                               Completed="OnCheckAnswerClicked"/>
+                    </Grid>
+                </Border>
+
+                <!-- Кнопка проверки -->
+                <Button Grid.Row="4"
+                        Text="⚡ ПРОВЕРИТЬ ФРАЗУ ⚡"
+                        BackgroundColor="#e94560"
+                        TextColor="White"
+                        FontSize="22"
+                        FontAttributes="Bold"
+                        CornerRadius="25"
+                        HeightRequest="60"
+                        Margin="0,20"
+                        Clicked="OnCheckAnswerClicked"/>
+
+                <!-- Иконка фразы -->
+                <Label Grid.Row="5"
+                       Text="💬"
+                       FontSize="50"
+                       HorizontalOptions="Center"
+                       Opacity="0.3"/>
+            </Grid>
+        </ScrollView>
+
+        <!-- Полоса времени -->
+        <ProgressBar x:Name="TimeBar" 
+                     Grid.Row="2"
+                     Progress="1.0" 
+                     HeightRequest="8"
+                     ProgressColor="#e94560"
+                     Margin="20,0"/>
+
+        <!-- Анимация результата -->
+        <Label x:Name="ResultLabel" 
+               Grid.Row="3"
+               FontSize="28"
+               HorizontalOptions="Center"
+               FontAttributes="Bold"
+               IsVisible="False"/>
+
+        <!-- Нижняя панель статистики -->
+        <Grid Grid.Row="4" 
+              Padding="10"
+              BackgroundColor="#16213e">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <VerticalStackLayout Grid.Column="0" Spacing="5">
+                <Label Text="ПРАВИЛЬНО" TextColor="#4CAF50" FontSize="12" HorizontalOptions="Center"/>
+                <Label x:Name="CorrectCountLabel" Text="0" TextColor="White" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="1" Spacing="5">
+                <Label Text="НЕПРАВИЛЬНО" TextColor="#FF1744" FontSize="12" HorizontalOptions="Center"/>
+                <Label x:Name="WrongCountLabel" Text="0" TextColor="White" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="2" Spacing="5">
+                <Label Text="ТОЧНОСТЬ" TextColor="#2196F3" FontSize="12" HorizontalOptions="Center"/>
+                <Label x:Name="AccuracyLabel" Text="100%" TextColor="White" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

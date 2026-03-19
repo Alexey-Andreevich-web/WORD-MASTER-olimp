@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.AddWordWindow"
+             Title="Добавление слова">
+    <VerticalStackLayout Padding="10" Spacing="8">
+
+        <Entry x:Name="EnglishEntry"
+               Placeholder="English word"/>
+
+        <Entry x:Name="TranscriptionEntry"
+               Placeholder="Произношение" Keyboard="Default"/>
+
+        <Entry x:Name="RussianEntry"
+               Placeholder="Перевод" Keyboard="Default"/>
+
+        <Button Text="Добавить"
+                Clicked="OnAddClicked"/>
+        
+    <CollectionView x:Name="WordsView">
+        <CollectionView.Header>
+            <Grid ColumnDefinitions="*,*,*">
+                <Label Text="English" FontAttributes="Bold"/>
+                <Label Text="Произношение" Grid.Column="1" FontAttributes="Bold"/>
+                <Label Text="Перевод" Grid.Column="2" FontAttributes="Bold"/>
+                
+            </Grid>
+        </CollectionView.Header>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <SwipeView>
+
+                        <!-- 🔹 Кнопки, выезжающие СПРАВА -->
+                        <SwipeView.RightItems>
+                            <SwipeItems Mode="Reveal">
+
+                                <SwipeItem Text="Редактировать"
+                               BackgroundColor="LightBlue"
+                               Invoked="OnEditClicked"
+                               CommandParameter="{Binding .}" />
+
+                                <SwipeItem Text="Удалить"
+                               BackgroundColor="LightCoral"
+                               Invoked="OnDeleteClicked"
+                               CommandParameter="{Binding .}" />
+
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <!-- 🔹 Основное содержимое строки -->
+                        <Border Margin="3" StrokeShape="RoundRectangle 8">
+
+                            <Grid ColumnDefinitions="*,*,*"
+                      RowDefinitions="Auto"
+                      Padding="8">
+
+                                <Label Text="{Binding English}" />
+                                <Label Text="{Binding Transcription}" Grid.Column="1" />
+                                <Label Text="{Binding Russian}" Grid.Column="2" />
+
+                            </Grid>
+
+                        </Border>
+
+                    </SwipeView>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        
+        </CollectionView>
+
+
+    </VerticalStackLayout>
+</ContentPage>
